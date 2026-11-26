@@ -67,17 +67,19 @@ model realisation {
 }
 
 model reservation {
-  id             String   @id @default(cuid())
-  nom            String
-  prenom         String
-  telephone      String
-  localisation   String?
-  typeService    String
-  duree          String
-  serviceDetails String?  @db.LongText
-  email          String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  id               String   @id @default(cuid())
+  nom              String
+  prenom           String
+  telephone        String
+  localisation     String?
+  typeService      String
+  duree            String
+  lieuIntervention String?
+  delaiSouhaite    String?
+  serviceDetails   String?  @db.LongText
+  email            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 }
 
 model worker {

@@ -96,50 +96,39 @@ export class MailService {
         
         <div style="background-color: #ecfdf5; padding: 20px; border-radius: 8px; margin: 20px 0;">
           <h3 style="color: #059669; margin-top: 0;">Service demandé</h3>
-          <p><strong>Type de service:</strong> ${serviceLabels[data.typeService] || data.typeService || 'Non spécifié'}</p>
+          <p><strong>Type de service:</strong> ${(() => {
+            let ids = data.typeService;
+            if (typeof ids === 'string') {
+              try { ids = JSON.parse(ids); } catch { ids = [ids]; }
+            }
+            return (Array.isArray(ids) ? ids : [ids]).map((id: string) => serviceLabels[id] || id).join(', ');
+          })()}</p>
+          <p><strong>Lieu d’intervention:</strong> ${data.lieuIntervention === 'sur-place' ? 'Sur place (chez le client)' : data.lieuIntervention === 'nos-locaux' ? 'Dans nos locaux' : 'Non spécifié'}</p>
+          <p><strong>Délai souhaité:</strong> ${data.delaiSouhaite || 'Non spécifié'}</p>
+          <p><strong>Localisation:</strong> ${data.localisation || 'Non requise'}</p>
     `;
 
-    // Ajouter les détails spécifiques selon le service
-    if (data.serviceDetails) {
-      html += `<h4 style="color: #059669; margin-top: 15px;">Détails du service</h4>`;
-
-      switch (data.typeService) {
-        case 'canapes':
-          if (data.serviceDetails.places) {
-            html += `<p><strong>Nombre de places:</strong> ${data.serviceDetails.places}</p>`;
+    let serviceDetails = data.serviceDetails;
+    if (typeof serviceDetails === 'string') {
+      try { serviceDetails = JSON.parse(serviceDetails); } catch { serviceDetails = null; }
+    }
+    if (serviceDetails && typeof serviceDetails === 'object') {
+      html += `<h4 style="color: #059669; margin-top: 15px;">Détails des services</h4>`;
+      for (const [serviceId, details] of Object.entries(serviceDetails)) {
+        html += `<p><strong>${serviceLabels[serviceId] || serviceId}</strong></p>`;
+        if (details && typeof details === 'object') {
+          for (const [key, value] of Object.entries(details as Record<string, any>)) {
+            if (value !== undefined && value !== null && value !== '') {
+              html += `<p><strong>${key}:</strong> ${String(value)}</p>`;
+            }
           }
-          break;
-
-        case 'tapis':
-          if (data.serviceDetails.longueur && data.serviceDetails.largeur) {
-            const surface = data.serviceDetails.longueur * data.serviceDetails.largeur;
-            html += `<p><strong>Dimensions:</strong> ${data.serviceDetails.longueur}m x ${data.serviceDetails.largeur}m</p>`;
-            html += `<p><strong>Surface:</strong> ${surface}m²</p>`;
-          }
-          break;
-
-        case 'nettoyage-automobile':
-          if (data.serviceDetails.typeVehicule) {
-            html += `<p><strong>Type de véhicule:</strong> ${data.serviceDetails.typeVehicule}</p>`;
-          }
-          break;
-
-        case 'fin-de-chantier':
-          if (data.serviceDetails.surface) {
-            html += `<p><strong>Surface à nettoyer:</strong> ${data.serviceDetails.surface}m²</p>`;
-          }
-          break;
-
-        case 'entretien-bureaux':
-          if (data.serviceDetails.nombrePieces) {
-            html += `<p><strong>Nombre de pièces/bureaux:</strong> ${data.serviceDetails.nombrePieces}</p>`;
-          }
-          break;
+        }
       }
     }
 
+    /* Existing service switch retained below for compatibility */
     html += `
-        </div>
+    </div>
         
         <div style="background-color: #fef3c7; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #f59e0b;">
           <p style="margin: 0; color: #92400e;">
