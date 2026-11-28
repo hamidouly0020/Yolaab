@@ -305,7 +305,7 @@ const formData = ref({
   localisation: '',
   typeService: 'nettoyage-automobile',
   // description: '',
-  serviceDetails = {
+  serviceDetails: {
     places: 3,
     longueur: 5,
     largeur: 4,

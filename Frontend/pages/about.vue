@@ -111,65 +111,61 @@
       </div>
     </div>
 
+    <!-- Problem Section -->
+    <div class="bg-gradient-to-br from-blue-50 via-white to-blue-50 py-16 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 text-center relative z-10">
+        <h2 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-800 mb-5">
+          Le Problème que Nous Résolvons
+        </h2>
+        <p class="text-lg text-gray-700 leading-9 max-w-4xl mx-auto">
+          Le secteur domestique souffre d'un manque de structuration. Les ménages et les entreprises rencontrent
+          des prestataires peu encadrés, une qualité irrégulière, une absence de garanties et des standards peu clairs.
+          Cette multiplication des interlocuteurs crée un déficit de confiance et une perte de temps considérable.
+        </p>
+      </div>
+    </div>
+
     <!-- Values Section -->
-    <div class="bg-gradient-to-b from-white to-blue-50 py-20 relative overflow-hidden">
+    <div class="bg-gradient-to-b from-white to-blue-50 py-12 relative overflow-hidden">
       <div class="absolute inset-0 pointer-events-none">
         <div class="absolute left-0 top-1/2 w-80 h-80 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-5 animate-blob"></div>
-        <div class="absolute right-0 bottom-0 w-80 h-80 bg-teal-300 rounded-full mix-blend-multiply filter blur-3xl opacity-5 animate-blob animation-delay-6000"></div>
+        <div class="absolute right-0 bottom-0 w-80 h-80 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-5 animate-blob animation-delay-6000"></div>
       </div>
-      <div class="max-w-6xl mx-auto px-4 relative z-10">
-        <div class="text-center mb-16">
-          <h2 class="text-5xl font-black text-blue-900 mb-4 heading-reveal">Nos Valeurs</h2>
-          <div class="h-1 w-20 bg-gradient-to-r from-blue-600 to-teal-600 rounded-full mx-auto"></div>
+      <div class="max-w-7xl mx-auto px-4 relative z-10">
+        <div class="text-center mb-10">
+          <h2 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-800 mb-3">Nos Valeurs</h2>
+          <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-blue-600 mx-auto mt-3 rounded-full"></div>
         </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Value 1 -->
-          <div class="value-card group bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-blue-100 overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">👥</div>
-            <h3 class="text-2xl font-bold text-blue-900 mb-3">Intégrité</h3>
-            <p class="text-gray-700 leading-7">Nous agissons avec honnêteté et transparence dans toutes nos relations avec nos clients et nos partenaires.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
+          <div class="value-card bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg p-6 text-center border border-blue-200/50">
+            <div class="text-4xl mb-4">🛡️</div>
+            <h3 class="text-base font-bold text-blue-600 mb-2">Fiabilité</h3>
+            <p class="text-gray-700 text-sm leading-6">Vous pouvez compter sur nous</p>
           </div>
-
-          <!-- Value 2 -->
-          <div class="value-card group bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-blue-100 overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">🚀</div>
-            <h3 class="text-2xl font-bold text-blue-900 mb-3">Innovation</h3>
-            <p class="text-gray-700 leading-7">Nous cherchons constamment des solutions nouvelles pour améliorer l'expérience de nos utilisateurs.</p>
+          <div class="value-card bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg p-8 text-center border border-blue-200/50">
+            <div class="text-5xl mb-6">⭐</div>
+            <h3 class="text-lg font-bold text-blue-600 mb-3">Excellence</h3>
+            <p class="text-gray-700 text-sm leading-6">Excellence opérationnelle</p>
           </div>
-
-          <!-- Value 3 -->
-          <div class="value-card group bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-blue-100 overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">🤝</div>
-            <h3 class="text-2xl font-bold text-blue-900 mb-3">Collaboration</h3>
-            <p class="text-gray-700 leading-7">Nous croyons en la force de la collaboration pour créer un écosystème durable et prospère.</p>
+          <div class="value-card bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg p-8 text-center border border-blue-200/50">
+            <div class="text-5xl mb-6">❤️</div>
+            <h3 class="text-lg font-bold text-blue-600 mb-3">Responsabilité</h3>
+            <p class="text-gray-700 text-sm leading-6">Impact social assumé</p>
           </div>
-
-          <!-- Value 4 -->
-          <div class="value-card group bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-blue-100 overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">⭐</div>
-            <h3 class="text-2xl font-bold text-blue-900 mb-3">Excellence</h3>
-            <p class="text-gray-700 leading-7">Nous nous engageons à fournir des services de la plus haute qualité à chaque instant.</p>
+          <div class="value-card bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg p-8 text-center border border-blue-200/50">
+            <div class="text-5xl mb-6">🤝</div>
+            <h3 class="text-lg font-bold text-blue-600 mb-3">Respect</h3>
+            <p class="text-gray-700 text-sm leading-6">Respect de tous</p>
           </div>
-
-          <!-- Value 5 -->
-          <div class="value-card group bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-blue-100 overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">💡</div>
-            <h3 class="text-2xl font-bold text-blue-900 mb-3">Responsabilité</h3>
-            <p class="text-gray-700 leading-7">Nous sommes responsables de l'impact de nos actions sur la société et l'environnement.</p>
+          <div class="value-card bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg p-8 text-center border border-blue-200/50">
+            <div class="text-5xl mb-6">✓</div>
+            <h3 class="text-lg font-bold text-blue-600 mb-3">Rigueur</h3>
+            <p class="text-gray-700 text-sm leading-6">Processus clairs</p>
           </div>
-
-          <!-- Value 6 -->
-          <div class="value-card group bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-blue-100 overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">🌱</div>
-            <h3 class="text-2xl font-bold text-blue-900 mb-3">Durabilité</h3>
-            <p class="text-gray-700 leading-7">Nous construisons une entreprise durable qui crée de la valeur à long terme pour tous.</p>
+          <div class="value-card bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg p-8 text-center border border-blue-200/50">
+            <div class="text-5xl mb-6">⚡</div>
+            <h3 class="text-lg font-bold text-blue-600 mb-3">Engagement</h3>
+            <p class="text-gray-700 text-sm leading-6">Committed to excellence</p>
           </div>
         </div>
       </div>

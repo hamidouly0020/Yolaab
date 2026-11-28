@@ -1,4 +1,4 @@
-  <template>
+<template>
   <div class="min-h-screen bg-gradient-to-b from-blue-50 to-white pb-24 md:pb-8">
     <!-- Hero Section -->
     <div class="relative overflow-hidden min-h-[70vh] md:min-h-[80vh] flex items-center fade-up bg-cover bg-center bg-no-repeat" :style="{ backgroundImage: `url(${heroBackground})` }">
@@ -44,7 +44,32 @@
       </div>
     </div>
 
-    
+    <!-- Professional Cleaning Showcase -->
+    <section ref="cleaningShowcase" class="cleaning-showcase max-w-7xl mx-auto px-4 py-12 md:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_0.58fr] gap-8 md:gap-12 items-center">
+        <div class="showcase-text text-center md:text-left">
+          <h2 class="text-3xl md:text-5xl font-black text-blue-900 leading-tight mb-5">
+            Des espaces propres, des journées plus légères
+          </h2>
+          <p class="text-lg text-slate-600 leading-8 max-w-xl mx-auto md:mx-0 mb-7">
+            Yolaab confie le nettoyage de votre canapé à des agents encadrés pour un service fiable, soigneux et simple à réserver.
+          </p>
+          <NuxtLink to="/reservation" class="showcase-cta inline-flex items-center justify-center rounded-full bg-blue-900 px-7 py-3.5 text-white font-bold shadow-lg transition-all">
+            Réserver un service
+          </NuxtLink>
+        </div>
+        <div class="showcase-image flex justify-center md:justify-end">
+          <img
+            :src="cleaningAgentImage"
+            alt="Nettoyage de canapé à domicile par un agent Yolaab"
+            width="963"
+            height="1280"
+            loading="lazy"
+            class="w-full max-w-[360px] md:max-w-[420px] h-auto rounded-3xl object-cover shadow-2xl"
+          />
+        </div>
+      </div>
+    </section>
 
     <!-- Services Section with Company Images Gallery -->
     <div class="max-w-7xl mx-auto px-4 py-10 relative">
@@ -86,12 +111,6 @@
       <div class="bg-gradient-to-br from-blue-50 via-white to-blue-50 rounded-3xl p-6 md:p-10 text-center shadow-xl border border-blue-200/50 overflow-hidden relative">
         <div class="absolute -right-32 -top-32 w-64 h-64 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-5"></div>
         <div class="relative z-10">
-          <h3 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-800 mb-4">Le Problème que Nous Résolvons</h3>
-          <p class="text-lg text-gray-700 leading-9 mb-8 max-w-4xl mx-auto">
-            Le secteur domestique souffre d'un manque de structuration. Les ménages et les entreprises rencontrent
-            des prestataires peu encadrés, une qualité irrégulière, une absence de garanties et des standards peu clairs.
-            Cette multiplication des interlocuteurs crée un déficit de confiance et une perte de temps considérable.
-          </p>
           <h3 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-800 mb-6">Notre Solution</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="solution-card bg-white rounded-2xl shadow-md hover:shadow-xl p-6 text-center transition-all transform hover:translate-y-1 cursor-pointer border border-blue-100 group overflow-hidden relative">
@@ -126,65 +145,6 @@
       </div>
     </div>
 
-    <!-- Values Section -->
-    <div class="bg-gradient-to-b from-white to-blue-50 py-12 relative overflow-hidden">
-      <div class="absolute inset-0 pointer-events-none">
-        <div class="absolute left-0 top-1/2 w-80 h-80 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-5 animate-blob"></div>
-        <div class="absolute right-0 bottom-0 w-80 h-80 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-5 animate-blob animation-delay-6000"></div>
-      </div>
-      <div class="max-w-7xl mx-auto px-4 relative z-10">
-        <div class="text-center mb-10">
-          <h2 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-800 mb-3">
-            Nos Valeurs
-          </h2>
-          <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-blue-600 mx-auto mt-3 rounded-full"></div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
-          <div class="value-card bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg hover:shadow-2xl p-6 text-center hover:scale-105 transition-all duration-300 transform border border-blue-200/50 group overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300 relative z-10"><Shield :size="32" class="mx-auto text-blue-600" /></div>
-            <h3 class="text-base font-bold text-blue-600 mb-2 relative z-10">Fiabilité</h3>
-            <p class="text-gray-700 text-sm leading-6 relative z-10">Vous pouvez compter sur nous</p>
-          </div>
-
-          <div class="value-card bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg hover:shadow-2xl p-8 text-center hover:scale-105 transition-all duration-300 transform border border-blue-200/50 group overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-yellow-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300 relative z-10"><Star :size="40" class="mx-auto text-yellow-500" /></div>
-            <h3 class="text-lg font-bold text-blue-600 mb-3 relative z-10">Excellence</h3>
-            <p class="text-gray-700 text-sm leading-6 relative z-10">Excellence opérationnelle</p>
-          </div>
-
-          <div class="value-card bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg hover:shadow-2xl p-8 text-center hover:scale-105 transition-all duration-300 transform border border-blue-200/50 group overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-red-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300 relative z-10"><Heart :size="40" class="mx-auto text-red-500" /></div>
-            <h3 class="text-lg font-bold text-blue-600 mb-3 relative z-10">Responsabilité</h3>
-            <p class="text-gray-700 text-sm leading-6 relative z-10">Impact social assumé</p>
-          </div>
-
-          <div class="value-card bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg hover:shadow-2xl p-8 text-center hover:scale-105 transition-all duration-300 transform border border-blue-200/50 group overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-green-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300 relative z-10"><Handshake :size="40" class="mx-auto text-green-600" /></div>
-            <h3 class="text-lg font-bold text-blue-600 mb-3 relative z-10">Respect</h3>
-            <p class="text-gray-700 text-sm leading-6 relative z-10">Respect de tous</p>
-          </div>
-
-          <div class="value-card bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg hover:shadow-2xl p-8 text-center hover:scale-105 transition-all duration-300 transform border border-blue-200/50 group overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-indigo-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300 relative z-10"><CheckCircle :size="40" class="mx-auto text-indigo-600" /></div>
-            <h3 class="text-lg font-bold text-blue-600 mb-3 relative z-10">Rigueur</h3>
-            <p class="text-gray-700 text-sm leading-6 relative z-10">Processus clairs</p>
-          </div>
-
-          <div class="value-card bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-lg hover:shadow-2xl p-8 text-center hover:scale-105 transition-all duration-300 transform border border-blue-200/50 group overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-orange-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300 relative z-10"><Zap :size="40" class="mx-auto text-orange-500" /></div>
-            <h3 class="text-lg font-bold text-blue-600 mb-3 relative z-10">Engagement</h3>
-            <p class="text-gray-700 text-sm leading-6 relative z-10">Committed to excellence</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- Approach Section - Timeline -->
     <div class="max-w-7xl mx-auto px-4 py-10">
       <h2 class="text-3xl md:text-4xl font-bold text-center text-blue-600 mb-2">
@@ -210,7 +170,7 @@
                 <span class="absolute text-4xl md:text-5xl font-bold opacity-30">1</span>
                 <!-- Icon - Clipboard/Form -->
                 <svg class="w-12 h-12 md:w-16 md:h-16 relative z-10" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M19 2h-4.18C14.4.84 13.3 0 12 0c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm7 18H5V4h2v3h10V4h2v16zm-8-7h6v2h-6v-2zm0 4h6v2h-6v-2zm0-8h6v2h-6v-2z"/>
+                  <path d="M19 2h-4.18C14.4.84 13.3 0 12 0c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm7 18H5V4h2v3h10V4h2v16h-2v-3H10v3H8V4h2v3h10V4h2v16zm-8-7h6v2h-6v-2zm0 4h6v2h-6v-2zm0-8h6v2h-6v-2z"/>
                 </svg>
               </div>
             </div>
@@ -328,14 +288,17 @@
 </template>
 
 <script setup lang="ts">
-import { Home as HomeIcon, Calendar, Sparkles, ArrowRight, ShoppingBag, Package, Users, Truck, RefreshCw, MapPin, Phone, Shield, Star, Handshake, CheckCircle, Zap, Heart } from 'lucide-vue-next'
-import { ref } from 'vue'
+import { Home as HomeIcon, Calendar, Sparkles, ShoppingBag, Package, Users, Truck, RefreshCw, MapPin, Phone } from 'lucide-vue-next'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import heroBackground from '~/assets/background_home.jpeg'
+import cleaningAgentImage from '~/assets/yolaab-nettoyage-canape.webp'
 
 const router = useRouter()
 const showServiceModal = ref(false)
 const selectedService = ref<null | { id: string; title: string; description: string; available: boolean; route?: string; icon: any }>(null)
+const cleaningShowcase = ref<HTMLElement | null>(null)
+let cleaningObserver: IntersectionObserver | null = null
 
 const whatsappLink = 'https://api.whatsapp.com/send?phone=221767957899&text=Bonjour%20Yolaab%20%2C%20je%20souhaite%20obtenir%20plus%20d%27informations%20sur%20le%20service.'
 
@@ -402,6 +365,23 @@ const selectService = (service: typeof services[number]) => {
     showServiceModal.value = false
   }
 }
+
+onMounted(() => {
+  if (!cleaningShowcase.value) return
+
+  cleaningObserver = new IntersectionObserver((entries, observer) => {
+    if (entries[0]?.isIntersecting) {
+      cleaningShowcase.value?.classList.add('is-visible')
+      observer.disconnect()
+    }
+  }, { threshold: 0.2 })
+
+  cleaningObserver.observe(cleaningShowcase.value)
+})
+
+onUnmounted(() => {
+  cleaningObserver?.disconnect()
+})
 </script>
 
 <style scoped>
@@ -472,6 +452,21 @@ const selectService = (service: typeof services[number]) => {
 
 .services-title {
   animation: slideInDown 0.8s ease-out;
+}
+
+.cleaning-showcase { scroll-margin-top: 5rem; }
+.showcase-text, .showcase-image { opacity: 0; }
+.cleaning-showcase.is-visible .showcase-text { animation: showcaseLeft 700ms ease-out both; }
+.cleaning-showcase.is-visible .showcase-image { animation: showcaseRight 700ms ease-out 120ms both; }
+.showcase-image img { animation: showcaseFloat 5s ease-in-out 820ms infinite; }
+.showcase-cta:hover { transform: translateY(-3px); background: #1e40af; }
+@keyframes showcaseLeft { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes showcaseRight { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes showcaseFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .showcase-text, .showcase-image, .showcase-image img { animation: none !important; }
+  .showcase-text, .showcase-image { opacity: 1; }
+  .showcase-cta { transition: none; }
 }
 
 @keyframes float{
