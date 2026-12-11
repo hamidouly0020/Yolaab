@@ -30,7 +30,10 @@
           <h3 class="mb-4 font-bold text-blue-700">{{ service.label }}</h3>
           <div class="grid gap-4 sm:grid-cols-2">
             <div v-for="field in service.fields" :key="field.key" :class="field.type === 'textarea' ? 'sm:col-span-2' : ''">
-              <label class="mb-2 block text-sm font-semibold text-slate-700">{{ field.label }}{{ field.required ? ' *' : '' }}</label>
+              <div class="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <label class="text-sm font-semibold text-slate-700">{{ field.label }}{{ field.required ? ' *' : '' }}</label>
+                <span v-if="getFieldHint(service.id, field)" class="text-xs text-slate-500">{{ getFieldHint(service.id, field) }}</span>
+              </div>
               <input v-if="field.type === 'number' || field.type === 'text'" v-model="form.serviceDetails[service.id][field.key]"
                 :type="field.type" :min="field.min" :max="field.max" class="w-full rounded-xl border-2 border-slate-200 px-4 py-3 outline-none focus:border-blue-600" />
               <textarea v-else-if="field.type === 'textarea'" v-model="form.serviceDetails[service.id][field.key]" rows="4"
@@ -214,6 +217,15 @@ const submit = async () => {
   } finally {
     submitting.value = false
   }
+}
+
+const getFieldHint = (serviceId: string, field: any) => {
+  if (field.key !== 'descriptionService') return ''
+
+  if (serviceId === 'canapes') return 'Écrire nombre places'
+  if (serviceId === 'tapis') return 'Préciser la dimension de chaque tapis'
+  if (serviceId === 'nettoyage-automobile') return "Précision sur l'état du véhicule"
+  return ''
 }
 </script>
 

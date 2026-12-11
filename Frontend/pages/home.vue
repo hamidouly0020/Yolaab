@@ -1,48 +1,41 @@
 <template>
   <div class="min-h-screen bg-gradient-to-b from-blue-50 to-white pb-24 md:pb-8">
     <!-- Hero Section -->
-    <div class="relative overflow-hidden min-h-[70vh] md:min-h-[80vh] flex items-center fade-up bg-cover bg-center bg-no-repeat" :style="{ backgroundImage: `url(${heroBackground})` }">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(26,58,107,0.2),transparent_20%),_linear-gradient(135deg,rgba(248,251,255,0.36)_0%,rgba(238,245,251,0.28)_100%)]"></div>
-      <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
-        <svg class="absolute left-[-8%] top-[-10%] opacity-30" width="420" height="420" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="g1" x1="0" x2="1">
-              <stop offset="0%" stop-color="#7DD3FC" />
-              <stop offset="100%" stop-color="#60A5FA" />
-            </linearGradient>
-          </defs>
-          <circle cx="210" cy="210" r="180" fill="url(#g1)" />
-        </svg>
-        <svg class="absolute right-[-10%] top-[10%] w-72 h-72 opacity-30" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="100" cy="100" r="80" fill="#17a2b8" />
-        </svg>
-      </div>
-      <div class="max-w-7xl mx-auto px-4 relative z-20 w-full">
-        <div class="text-center mx-auto">
-          <div class="inline-flex items-center justify-center gap-3 mb-6">
-            <HomeIcon :size="40" class="text-blue-900" />
-            <span class="text-5xl md:text-6xl font-black tracking-tight text-blue-900">YOLAAB</span>
-          </div>
-          <p class="text-3xl md:text-5xl font-bold text-slate-900 leading-tight mb-4">Tous vos services domestiques en un seul écosystème.</p>
-          <p class="text-lg md:text-2xl text-slate-600 max-w-2xl mx-auto mb-8">Simplifiez votre quotidien en professionnalisant les services domestiques, afin de libérer votre temps pour l’essentiel.</p>
+    <section class="yolaab-hero relative overflow-hidden min-h-[100svh]">
+      <picture class="hero-picture absolute inset-0">
+        <source media="(min-width: 1024px)" srcset="../assets/WhatsApp%20Image%202026-12-04%20at%2020.26.24%20(1).jpeg">
+        <img
+          src="../assets/WhatsApp%20Image%202026-12-04%20at%2020.26.25.jpeg"
+          alt="Agent Yolaab au service des ménages"
+          width="602"
+          height="1080"
+          fetchpriority="high"
+          class="hero-image h-full w-full"
+        />
+      </picture>
+      <div class="hero-overlay absolute inset-0"></div>
 
-          <div class="inline-flex items-center gap-3 bg-white border border-slate-200 rounded-full px-6 py-3 shadow-sm mb-8">
-            <Sparkles class="w-6 h-6 text-teal-600" />
-            <span class="font-semibold text-slate-900">Un écosystème intégré de services domestiques, centralisé et structuré.</span>
-          </div>
-
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              @click="router.push('/services')"
-              class="inline-flex items-center justify-center gap-3 bg-blue-900 text-white px-10 py-4 rounded-full hover:bg-blue-950 transition-all shadow-lg font-bold text-lg group hover:shadow-xl hover:scale-105 transform"
+      <div class="hero-content relative z-10 min-h-[100svh] flex items-center">
+        <div class="w-full px-5 sm:px-8 lg:px-[7vw]">
+          <div class="hero-copy max-w-[680px]">
+            <h1 class="hero-title text-white font-semibold leading-[1.08] tracking-tight">
+              <span class="lg:block">Tous vos services</span>
+              <span class="lg:block">domestiques en un seul</span>
+              <span class="lg:block">écosystème.</span>
+            </h1>
+            <p class="hero-subtitle text-white/95 leading-relaxed mt-5">
+              Simplifiez votre quotidien en professionnalisant les services domestiques, afin de libérer votre temps pour l'essentiel.
+            </p>
+            <NuxtLink
+              to="/services"
+              class="hero-cta hero-button inline-flex items-center justify-center text-white font-bold shadow-lg transition-all"
             >
-              <Calendar :size="20" class="group-hover:scale-110 transition-transform" />
               Voir nos services
-            </button>
+            </NuxtLink>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- Professional Cleaning Showcase -->
     <section ref="cleaningShowcase" class="cleaning-showcase max-w-7xl mx-auto px-4 py-12 md:py-16">
@@ -60,7 +53,7 @@
         </div>
         <div class="showcase-image flex justify-center md:justify-end">
           <img
-            :src="cleaningAgentImage"
+            src="../assets/yolaab-nettoyage-canape.webp"
             alt="Nettoyage de canapé à domicile par un agent Yolaab"
             width="963"
             height="1280"
@@ -291,8 +284,6 @@
 import { Home as HomeIcon, Calendar, Sparkles, ShoppingBag, Package, Users, Truck, RefreshCw, MapPin, Phone } from 'lucide-vue-next'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import heroBackground from '~/assets/background_home.jpeg'
-import cleaningAgentImage from '~/assets/yolaab-nettoyage-canape.webp'
 
 const router = useRouter()
 const showServiceModal = ref(false)
@@ -385,6 +376,104 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.hero-picture {
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+.hero-overlay {
+  background: linear-gradient(90deg, #0A1A4A 0%, rgba(10,26,74,0.92) 28%, rgba(10,26,74,0.58) 45%, rgba(10,26,74,0) 62%);
+}
+.hero-title {
+  animation: heroFadeUp 0.8s ease-out 0.2s both;
+  font-size: clamp(2.25rem, 3.6vw, 4rem);
+  max-width: 680px;
+}
+.hero-subtitle {
+  animation: heroFadeUp 0.8s ease-out 0.4s both;
+  max-width: 520px;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  font-weight: 400;
+}
+.hero-button {
+  animation: heroFadeUp 0.8s ease-out 0.6s both;
+  background: #1E5FD6;
+  border-radius: 8px;
+  padding: 0.9rem 2rem;
+}
+.hero-button:hover {
+  background: #174fbe;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1023px) {
+  .hero-picture {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+  .hero-overlay {
+    background: linear-gradient(180deg, #0A1A4A 0%, rgba(10,26,74,0.96) 34%, rgba(10,26,74,0.58) 50%, rgba(10,26,74,0) 66%);
+  }
+  .hero-content {
+    align-items: flex-start;
+  }
+  .hero-content > div {
+    height: auto;
+    display: block;
+    padding-top: clamp(110px, 16vh, 150px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-picture {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title,
+  .hero-subtitle,
+  .hero-button {
+    animation: none;
+  }
+  .hero-button {
+    transition: none;
+  }
+}
+
 /* Decorative and subtle animations to enrich the design without changing layout */
 .decor-blob{ transform-origin: center; animation: float 8s ease-in-out infinite; }
 .decor-blob:nth-child(2){ animation-duration: 10s; }

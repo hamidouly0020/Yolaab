@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-white">
+  <div :class="route.path === '/admin' ? 'min-h-screen bg-white' : 'public-site min-h-screen bg-white'">
     <Navigation />
     <slot />
 
@@ -20,4 +20,7 @@
 </template>
 
 <script setup lang="ts">
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
 </script>

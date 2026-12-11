@@ -26,3 +26,85 @@ h1, h2, h3, h4, h5, h6 {
 p, span, a, button {
   font-family: 'Bricolage Grotesque', sans-serif;
 }
+
+/* Color Palette */
+:root {
+  --yolaab-navy: #0A1A4A;
+  --yolaab-blue: #1E56C0;
+  --yolaab-blue-bright: #1747E0;
+  --yolaab-blue-light: #EFF6FF;
+}
+
+/* Public Site Styles */
+.public-site .bg-blue-900,
+.public-site .bg-blue-950,
+.public-site .from-blue-900,
+.public-site .to-blue-900 {
+  background-color: var(--yolaab-navy);
+}
+
+.public-site .text-blue-900,
+.public-site .text-blue-800 {
+  color: var(--yolaab-navy);
+}
+
+.public-site .bg-blue-600,
+.public-site .bg-blue-700,
+.public-site .bg-blue-500 {
+  background-color: var(--yolaab-blue);
+}
+
+.public-site .hover\:bg-blue-600:hover,
+.public-site .hover\:bg-blue-700:hover,
+.public-site .hover\:bg-blue-500:hover {
+  background-color: var(--yolaab-blue-bright);
+}
+
+.public-site .text-blue-600,
+.public-site .text-blue-700,
+.public-site .text-blue-500 {
+  color: var(--yolaab-blue);
+}
+
+.public-site .bg-blue-50,
+.public-site .bg-blue-100 {
+  background-color: var(--yolaab-blue-light);
+}
+
+.public-site .border-blue-100,
+.public-site .border-blue-200,
+.public-site .border-blue-300,
+.public-site .border-blue-400 {
+  border-color: rgba(30, 86, 192, 0.25);
+}
+
+.public-site .from-blue-900,
+.public-site .from-blue-800 {
+  --tw-gradient-from: #0A1A4A var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(10 26 74 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.public-site .via-blue-800,
+.public-site .via-blue-900 {
+  --tw-gradient-stops: var(--tw-gradient-from), #0A1A4A var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+
+.public-site .from-blue-500,
+.public-site .from-blue-600,
+.public-site .from-blue-700 {
+  --tw-gradient-from: #1E56C0 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(30 86 192 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.public-site .to-blue-600,
+.public-site .to-blue-700,
+.public-site .to-blue-800,
+.public-site .to-blue-900 {
+  --tw-gradient-to: #0A1A4A var(--tw-gradient-to-position);
+}
+
+.public-site .to-blue-500 {
+  --tw-gradient-to: #1E56C0 var(--tw-gradient-to-position);
+}

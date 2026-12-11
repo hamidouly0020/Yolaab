@@ -227,7 +227,8 @@ export default defineNuxtConfig({
   ssr: false,
 
   experimental: {
-    payloadExtraction: false
+    payloadExtraction: false,
+    appManifest: false
   },
 
   nitro: {
@@ -260,5 +261,10 @@ export default defineNuxtConfig({
     public: {
       apiUrl: 'https://sc2alqj9462.universe.wf/api'
     }
+  },
+
+  devServer: {
+    host: 'localhost',
+    port: 3001
   },
 })
