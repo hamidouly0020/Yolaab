@@ -5,7 +5,7 @@
         <span class="text-2xl font-bold text-white md:text-3xl">YOLAAB</span>
       </NuxtLink>
 
-      <div class="hidden items-center rounded-full border border-white/25 bg-white/[0.24] px-2 py-2 shadow-lg backdrop-blur-md md:flex">
+      <div class="hidden items-center rounded-full border border-white/25 bg-white/[0.24] px-2 py-2 shadow-lg backdrop-blur-md lg:flex">
         <NuxtLink
           v-for="item in navItems"
           :key="item.id"
@@ -22,7 +22,7 @@
 
       <button
         type="button"
-        class="flex h-11 w-11 flex-col items-end justify-center gap-[5px] text-white md:hidden"
+        class="flex h-11 w-11 flex-col items-end justify-center gap-[5px] text-white lg:hidden"
         :aria-expanded="menuOpen"
         aria-label="Ouvrir le menu"
         @click="menuOpen = !menuOpen"
@@ -33,7 +33,7 @@
       </button>
     </div>
 
-    <div v-if="menuOpen" class="mx-4 rounded-2xl border border-white/15 bg-[#0A1A4A]/95 p-2 shadow-xl backdrop-blur-md md:hidden">
+    <div v-if="menuOpen" class="mx-4 rounded-2xl border border-white/15 bg-[#0A1A4A]/95 p-2 shadow-xl backdrop-blur-md lg:hidden">
       <NuxtLink
         v-for="item in navItems"
         :key="item.id"

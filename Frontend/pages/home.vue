@@ -436,6 +436,36 @@ onUnmounted(() => {
     display: block;
     padding-top: clamp(110px, 16vh, 150px);
   }
+  .hero-copy {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .hero-title {
+    margin-inline: auto;
+    font-size: clamp(2rem, 5.5vw, 3.25rem);
+  }
+  .hero-subtitle {
+    margin-inline: auto;
+  }
+  .hero-button {
+    background: #1747E0;
+    border-radius: 9999px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-content > div {
+    padding-top: clamp(150px, 19vh, 190px);
+  }
+  .hero-copy {
+    max-width: 720px;
+  }
+  .hero-title {
+    max-width: 700px;
+  }
+  .hero-subtitle {
+    max-width: 560px;
+  }
 }
 
 @media (min-width: 1024px) {
